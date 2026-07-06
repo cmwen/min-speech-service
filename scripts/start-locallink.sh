@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export HOST="${HOST:-${LOCALLINK_BIND_HOST:?LOCALLINK_BIND_HOST is required}}"
+export PORT="${PORT:-${SPEECH_SERVICE_PORT:?SPEECH_SERVICE_PORT is required}}"
+export SPEECH_SERVICE_START_BACKEND="${SPEECH_SERVICE_START_BACKEND:-0}"
+export SPEECH_API_BASE_URL="${SPEECH_API_BASE_URL:?SPEECH_API_BASE_URL is required}"
+export SPEECH_API_KEY="${SPEECH_API_KEY:?SPEECH_API_KEY is required}"
+export NLP_API_BASE_URL="${NLP_API_BASE_URL:-${LM_STUDIO_BASE_URL:?LM_STUDIO_BASE_URL is required}}"
+export NLP_API_KEY="${NLP_API_KEY:?NLP_API_KEY is required}"
+export NLP_MODEL="${NLP_MODEL:-${LM_STUDIO_MODEL:?LM_STUDIO_MODEL is required}}"
+
+exec pnpm dev
