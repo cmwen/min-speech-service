@@ -77,6 +77,19 @@ button {
   font: inherit;
 }
 
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(135deg, #2563eb, #8b5cf6);
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+}
+
 textarea,
 input,
 select {
@@ -180,4 +193,288 @@ pre {
   display: grid;
   place-items: center;
   min-height: 100vh;
+}
+
+.notes-app {
+  background:
+    radial-gradient(circle at 15% 0%, rgba(251, 191, 36, 0.13), transparent 32%),
+    radial-gradient(circle at 90% 25%, rgba(59, 130, 246, 0.2), transparent 38%),
+    #0f172a;
+}
+
+.notes-shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1rem 0 4rem;
+}
+
+.notes-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.brand {
+  color: #f8fafc;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.notes-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.notes-nav a {
+  color: #94a3b8;
+  padding: 0.5rem 0.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.notes-nav a:hover,
+.notes-nav a.active {
+  color: #f8fafc;
+  background: rgba(148, 163, 184, 0.12);
+}
+
+.notes-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.recorder-panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.9),
+    rgba(15, 23, 42, 0.82)
+  );
+}
+
+.recorder-panel::after {
+  position: absolute;
+  right: -5rem;
+  bottom: -6rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 50%;
+  background: rgba(251, 191, 36, 0.12);
+  content: "";
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: #fbbf24;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.notes-layout h1 {
+  max-width: 22rem;
+  margin-bottom: 0.5rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.06em;
+}
+
+.recording-copy {
+  max-width: 34rem;
+  color: #cbd5e1;
+}
+
+.recorder-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 2rem 0 1.5rem;
+}
+
+.record-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding-inline: 1.25rem;
+}
+
+.record-button::before {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #fecaca;
+  content: "";
+}
+
+.record-button.recording::before {
+  background: #fff;
+  border-radius: 0.15rem;
+}
+
+.recording-time {
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.capture-settings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  max-width: 34rem;
+}
+
+.notes-header,
+.notes-header-actions,
+.note-header,
+.note-actions,
+.note-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.notes-header {
+  margin-bottom: 1rem;
+}
+
+.notes-header h2 {
+  margin-bottom: 0.2rem;
+}
+
+.notes-header p {
+  margin: 0;
+  color: #94a3b8;
+}
+
+.note-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.note-card {
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 18px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.note-header {
+  align-items: flex-start;
+  margin-bottom: 0.6rem;
+}
+
+.note-title {
+  margin: 0;
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.note-time {
+  margin: 0.2rem 0 0;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.note-status {
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.note-status.complete {
+  background: rgba(74, 222, 128, 0.12);
+  color: #86efac;
+}
+
+.note-status.error {
+  background: rgba(248, 113, 113, 0.12);
+  color: #fca5a5;
+}
+
+.note-card audio {
+  margin-top: 0.25rem;
+}
+
+.note-fields {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.note-fields textarea {
+  min-height: 5rem;
+}
+
+.note-field label {
+  font-size: 0.8rem;
+}
+
+.note-field small {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.note-error {
+  margin: 0.75rem 0 0;
+  color: #fca5a5;
+  font-size: 0.9rem;
+}
+
+.empty-state {
+  padding: 2rem 1rem;
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+  border-radius: 18px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.quiet-button {
+  padding: 0.55rem 0.75rem;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  font-size: 0.86rem;
+}
+
+.danger-button {
+  color: #fecaca;
+}
+
+@media (min-width: 860px) {
+  .notes-layout {
+    grid-template-columns: minmax(280px, 0.75fr) minmax(0, 1.25fr);
+    align-items: start;
+  }
+
+  .recorder-panel {
+    position: sticky;
+    top: 1rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .notes-topbar {
+    align-items: flex-start;
+  }
+
+  .notes-nav {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  .capture-settings {
+    grid-template-columns: 1fr;
+  }
 }

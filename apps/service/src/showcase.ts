@@ -13,6 +13,7 @@ const showcaseRoots = [
 
 const directFileMap = new Map([
   ['/', 'index.html'],
+  ['/notes', 'notes.html'],
   ['/offline.html', 'offline.html'],
   ['/manifest.webmanifest', 'manifest.webmanifest'],
   ['/sw.js', 'sw.js'],

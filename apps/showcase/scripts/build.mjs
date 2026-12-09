@@ -10,6 +10,7 @@ await mkdir(distDir, { recursive: true });
 
 for (const entry of [
   'index.html',
+  'notes.html',
   'manifest.webmanifest',
   'offline.html',
   'sw.js',

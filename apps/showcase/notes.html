@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta
+      name="description"
+      content="Offline-first voice notes with automatic transcription and translation."
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/icon.svg" />
+    <title>Voice notes · min speech</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body class="notes-app">
+    <main class="notes-shell">
+      <header class="notes-topbar">
+        <a class="brand" href="/">min speech</a>
+        <nav class="notes-nav" aria-label="Primary navigation">
+          <a class="active" href="/notes">Voice notes</a>
+          <a href="/">Workbench</a>
+        </nav>
+      </header>
+
+      <div class="notes-layout">
+        <section class="panel recorder-panel" aria-labelledby="capture-title">
+          <p class="eyebrow">Quick capture</p>
+          <h1 id="capture-title">Capture a thought.</h1>
+          <p class="recording-copy">
+            Start talking right away. Your audio is saved on this device first,
+            so a missing network or sleeping speech service will not lose the note.
+          </p>
+
+          <div class="recorder-controls">
+            <button id="record-button" class="record-button" type="button">
+              Start recording
+            </button>
+            <button id="stop-button" class="secondary" type="button" disabled>
+              Stop
+            </button>
+            <span id="recording-time" class="recording-time" aria-live="polite">00:00</span>
+          </div>
+
+          <div class="capture-settings">
+            <div class="field">
+              <label for="language-hint">Language hint</label>
+              <input id="language-hint" placeholder="optional, e.g. en or zh-TW" />
+            </div>
+            <div class="field">
+              <label for="target-language">Translate to</label>
+              <input id="target-language" value="en" />
+            </div>
+          </div>
+          <p id="recorder-status" class="status" role="status">
+            Ready to record. Speech service status does not affect capture.
+          </p>
+        </section>
+
+        <section class="panel" aria-labelledby="notes-title">
+          <div class="notes-header">
+            <div>
+              <h2 id="notes-title">Your notes</h2>
+              <p id="queue-summary">Loading your local queue…</p>
+            </div>
+            <div class="notes-header-actions">
+              <span id="network-status" class="badge">Checking connection…</span>
+              <button id="sync-button" class="quiet-button" type="button">
+                Sync now
+              </button>
+            </div>
+          </div>
+          <div id="note-queue" class="note-list" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="/assets/notes.js"></script>
+  </body>
+</html>

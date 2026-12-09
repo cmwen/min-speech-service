@@ -1,9 +1,11 @@
-const CACHE_NAME = 'min-speech-showcase-v1';
+const CACHE_NAME = 'min-speech-showcase-v2';
 const APP_SHELL = [
   '/',
+  '/notes',
   '/offline.html',
   '/manifest.webmanifest',
   '/assets/app.js',
+  '/assets/notes.js',
   '/assets/styles.css',
   '/icons/icon.svg',
 ];

@@ -212,8 +212,11 @@ It provides:
 - microphone capture and upload-driven speech-to-text
 - text-to-speech playback through the facade
 - NLP cleanup, intent detection, and translation via the new NPL endpoint
+- an offline-first voice notes page at `/notes`; recordings are kept in an IndexedDB queue and automatically transcribed and translated when the service is reachable again
 
 The demo also ships a web manifest and service worker so it can be installed as a lightweight PWA.
+
+The voice notes page is designed for quick capture: recording starts without waiting for a health check, audio can be recorded while offline, and each queued note can be played back, edited, retried, or deleted locally. If the app is open, it retries the queue when the browser comes back online and periodically while a local speech service is warming up; reopening the app also resumes pending notes.
 
 ## TypeScript client
 

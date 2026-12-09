@@ -1,12 +1,12 @@
 {
   "name": "min-speech-service showcase",
-  "short_name": "Speech Demo",
-  "start_url": "/",
+  "short_name": "Speech Notes",
+  "start_url": "/notes",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
-  "description": "A PWA for local speech-to-text, text-to-speech, and Gemma-powered text cleanup demos.",
+  "description": "An offline-first voice notes PWA with local speech-to-text and translation.",
   "icons": [
     {
       "src": "/icons/icon.svg",
